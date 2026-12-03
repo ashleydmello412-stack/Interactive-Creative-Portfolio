@@ -4577,3 +4577,50 @@
  .redbull-spec-showcase h3 { margin-top: 14px; }
  .redbull-spec-intro { margin-bottom: 12px; }
 }
+
+
+/* Overall Spec Ads page — tighter section rhythm */
+.spec-ads-page { padding-top: 22px; padding-bottom: 48px; }
+.spec-ads-hero { padding: clamp(26px,4.5vw,48px); }
+.spec-ads-hero h1 { margin-top: 27px; margin-bottom: 16px; }
+.spec-ads-hero-footer { margin-top: 26px; padding-top: 12px; }
+.spec-ads-playground { margin: 54px 0 58px; padding: clamp(21px,3.2vw,34px); }
+.spec-ads-playground-heading { margin-bottom: 18px; }
+.spec-ads-lens-tabs button { min-height: 64px; padding: 10px 12px; }
+.spec-ads-lens-panel { min-height: 280px; }
+.spec-ads-intro { padding-top: 32px; padding-bottom: 30px; }
+.spec-ads-gallery { padding-top: 8px; }
+.spec-ads-gallery-heading { margin-bottom: 14px; padding-bottom: 12px; }
+.spec-ads-filters { gap: 7px; margin: 14px 0; }
+.spec-ads-grid { gap: 20px 14px; }
+.spec-ad-public-meta { margin-top: 9px; }
+.spec-ad-public-title { margin-top: 7px; }
+.spec-ads-subheading { margin: 28px 0 8px; padding-top: 12px; }
+.spec-brand-browser-intro { margin-bottom: 15px; }
+.spec-brand-browser-grid { gap: 12px; }
+.spec-brand-card { padding: 10px; }
+.spec-brand-card-art { min-height: 210px; }
+.spec-brand-card-bottom { padding-top: 11px; }
+.spec-ads-process { margin-top: 36px; padding-top: 22px; gap: 30px; }
+.spec-ads-process-steps article { padding: 13px 0; }
+.spec-ads-gallery-foot { margin-top: 13px; padding-top: 9px; }
+@media(max-width:760px) {
+ .spec-ads-page { padding-top: 16px; padding-bottom: 34px; }
+ .spec-ads-hero { padding: 23px 19px; }
+ .spec-ads-hero h1 { margin-top: 22px; margin-bottom: 13px; }
+ .spec-ads-hero-footer { margin-top: 20px; padding-top: 10px; }
+ .spec-ads-playground { margin: 34px 0 38px; padding: 19px 15px; }
+ .spec-ads-playground-heading { margin-bottom: 14px; }
+ .spec-ads-lens-panel { min-height: 250px; }
+ .spec-ads-intro { padding: 24px 3vw; }
+ .spec-ads-gallery-heading { margin-bottom: 11px; padding-bottom: 10px; }
+ .spec-ads-filters { margin: 11px 0; }
+ .spec-ads-grid { gap: 17px 11px; }
+ .spec-ads-subheading { margin-top: 22px; padding-top: 10px; }
+ .spec-brand-browser-intro { margin-bottom: 12px; }
+ .spec-brand-browser-grid { gap: 10px; }
+ .spec-brand-card-art { min-height: 175px; }
+ .spec-brand-card-bottom { align-items:flex-start; flex-direction:column; gap:7px; padding-top:9px; }
+ .spec-ads-process { margin-top: 28px; padding-top: 18px; gap: 18px; }
+ .spec-ads-process-steps article { padding: 11px 0; }
+}
