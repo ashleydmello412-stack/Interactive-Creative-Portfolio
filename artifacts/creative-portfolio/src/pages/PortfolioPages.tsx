@@ -1620,6 +1620,19 @@ export function SpecAdsPage() {
             <div className="spec-brand-modal-panel-bottom"><span>RED BULL / BRAND OVERVIEW</span><span>{String(brandChapters.findIndex((chapter) => chapter.id === currentBrandChapter.id) + 1).padStart(2, '0')} — 03</span></div>
           </article>
         </div>
+        <section className="redbull-spec-showcase" aria-labelledby="redbull-spec-title">
+          <div className="redbull-spec-heading"><span className="kicker">SPEC AD / CREATIVE CONCEPT</span><span>01 — FROM GOODBYE TO FLIGHT</span></div>
+          <h3 id="redbull-spec-title">From goodbye<br/><em>to flight.</em></h3>
+          <p className="redbull-spec-intro">A Red Bull-inspired animated concept, built around a small goodbye that turns into an unexpected moment of flight.</p>
+          <figure className="redbull-spec-motion">
+            <img src="/Interactive-Creative-Portfolio/images/spec-ads/redbull/simran_redbull_cartoon_ad.gif" alt="Animated Red Bull spec advertisement: a cartoon sequence of a skateboarder taking flight" loading="lazy"/>
+            <figcaption><span>THE FILM / ANIMATED EXECUTION</span><span>GIF · LOOPING STORYBOARD</span></figcaption>
+          </figure>
+          <div className="redbull-spec-studies">
+            <figure><img src="/Interactive-Creative-Portfolio/images/spec-ads/redbull/From%20Goodbye%20to%20Flight.png" alt="Eight-panel storyboard titled From Goodbye to Flight" loading="lazy"/><figcaption><span>01 / STORYBOARD</span><span>THE NARRATIVE BEATS</span></figcaption></figure>
+            <figure><img src="/Interactive-Creative-Portfolio/images/spec-ads/redbull/Analysis%20output%201.png" alt="Sixteen-frame visual sequence showing the skateboarder and flight concept" loading="lazy"/><figcaption><span>02 / FRAME STUDY</span><span>MOTION DEVELOPMENT</span></figcaption></figure>
+          </div>
+        </section>
         <div className="spec-brand-modal-territory"><span>THE BRAND TERRITORY</span><div><b>ENERGY</b><i>✳</i><b>PERFORMANCE</b><i>✳</i><b>ADVENTURE</b><i>✳</i><b>CREATIVITY</b><i>✳</i><b>CULTURE</b></div></div>
       </section>
     </div>, document.body)}
