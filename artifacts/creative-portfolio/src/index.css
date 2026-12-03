@@ -4478,3 +4478,25 @@
 @media(prefers-reduced-motion:reduce) {
   .hari-script-toggle,.hari-script-reader { animation:none; transition:none; }
 }
+
+
+/* Red Bull spec-ad showcase */
+.redbull-spec-showcase { margin: 0 clamp(22px,3vw,34px) 30px; padding: 28px clamp(18px,3vw,30px) 30px; border: 1px solid #001c3920; border-radius: 12px; background: #f4f0e8; color: #001c39; }
+.redbull-spec-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; color:#526477; font-family:var(--app-font-mono); font-size:.56rem; letter-spacing:.09em; }
+.redbull-spec-heading .kicker { color:#c71946; }
+.redbull-spec-showcase h3 { margin:25px 0 10px; font-size:clamp(2.8rem,6vw,5.5rem); line-height:.82; letter-spacing:-.095em; }
+.redbull-spec-showcase h3 em { color:#c71946; font-style:normal; }
+.redbull-spec-intro { max-width:590px; margin:0 0 22px; color:#314252; font-size:.9rem; line-height:1.7; }
+.redbull-spec-motion,.redbull-spec-studies figure { min-width:0; margin:0; }
+.redbull-spec-motion { overflow:hidden; border-radius:9px; background:#001c39; }
+.redbull-spec-motion img { display:block; width:100%; max-height:620px; object-fit:contain; }
+.redbull-spec-motion figcaption,.redbull-spec-studies figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:11px 13px; color:#ffc906; font-family:var(--app-font-mono); font-size:.53rem; letter-spacing:.08em; }
+.redbull-spec-studies { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+.redbull-spec-studies figure { overflow:hidden; border:1px solid #001c3920; border-radius:9px; background:#fff; }
+.redbull-spec-studies img { display:block; width:100%; height:100%; max-height:460px; object-fit:contain; background:#e9e4db; }
+.redbull-spec-studies figcaption { color:#526477; }
+@media(max-width:680px) {
+ .redbull-spec-showcase { margin:0 15px 22px; padding:20px 14px; }
+ .redbull-spec-studies { grid-template-columns:1fr; }
+ .redbull-spec-motion img { max-height:420px; }
+}
