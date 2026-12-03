@@ -4624,3 +4624,26 @@
  .spec-ads-process { margin-top: 28px; padding-top: 18px; gap: 18px; }
  .spec-ads-process-steps article { padding: 11px 0; }
 }
+
+
+/* Spec Ads page — tighter overall section rhythm */
+.spec-ads-page { padding-bottom: 48px; }
+.spec-ads-page > .spec-ads-hero { margin-bottom: 0; }
+.spec-ads-page > .spec-ads-playground { margin: 48px 0 52px; padding: clamp(22px,3.2vw,34px); }
+.spec-ads-playground-heading { margin-bottom: 17px; }
+.spec-ads-playground-body { gap: 10px; }
+.spec-ads-playground-foot { margin-top: 12px; }
+.spec-ads-page > .spec-ads-gallery { padding-top: 0; }
+.spec-ads-gallery-heading { margin-bottom: 14px; padding-bottom: 12px; }
+.spec-brand-browser-intro { margin-bottom: 15px; }
+.spec-brand-browser-grid { gap: 12px; }
+.spec-ads-process { margin-top: 38px; padding-top: 22px; gap: 32px; }
+.spec-ads-process-steps article { padding: 13px 0; }
+@media(max-width:720px) {
+ .spec-ads-page { padding-bottom: 32px; }
+ .spec-ads-page > .spec-ads-playground { margin: 32px 0 36px; padding: 19px; }
+ .spec-ads-playground-heading { margin-bottom: 14px; }
+ .spec-ads-gallery-heading { margin-bottom: 12px; padding-bottom: 10px; }
+ .spec-brand-browser-intro { margin-bottom: 12px; }
+ .spec-ads-process { margin-top: 30px; padding-top: 18px; gap: 16px; }
+}
