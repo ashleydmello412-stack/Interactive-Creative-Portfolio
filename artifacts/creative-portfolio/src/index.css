@@ -4500,3 +4500,31 @@
  .redbull-spec-studies { grid-template-columns:1fr; }
  .redbull-spec-motion img { max-height:420px; }
 }
+
+
+/* Red Bull India market-gap section */
+.redbull-market-gap { margin: 0 clamp(22px,3vw,34px) 18px; padding: 27px clamp(18px,3vw,30px) 24px; border: 1px solid #001c3920; border-radius: 12px; background: #fff; color: #001c39; }
+.redbull-market-gap-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:#526477; font-family:var(--app-font-mono); font-size:.56rem; letter-spacing:.09em; }
+.redbull-market-gap-top .kicker { color:#c71946; }
+.redbull-market-gap-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,4vw,48px); margin-top:24px; }
+.redbull-market-gap-lead h3 { margin:0 0 15px; font-size:clamp(2rem,4vw,3.6rem); line-height:.94; letter-spacing:-.08em; }
+.redbull-market-gap-lead h3 em { color:#c71946; font-style:normal; }
+.redbull-market-gap-lead > p { max-width:450px; margin:0; color:#526477; font-size:.88rem; line-height:1.75; }
+.redbull-market-gap-points { display:grid; gap:16px; }
+.redbull-market-gap-points article { padding-bottom:14px; border-bottom:1px solid #001c391c; }
+.redbull-market-gap-points article:last-child { padding-bottom:0; border:0; }
+.redbull-market-gap-points article > span,.redbull-market-gap-opportunity > span,.redbull-market-gap-sources > span { color:#c71946; font-family:var(--app-font-mono); font-size:.53rem; letter-spacing:.1em; }
+.redbull-market-gap-points h4 { margin:6px 0 4px; color:#001c39; font-size:1rem; letter-spacing:-.025em; }
+.redbull-market-gap-points p { margin:0; color:#526477; font-size:.8rem; line-height:1.65; }
+.redbull-market-gap-opportunity { display:grid; grid-template-columns:minmax(130px,.32fr) minmax(0,1fr); gap:18px; align-items:start; margin-top:23px; padding:17px 18px; border-radius:8px; background:#001c39; color:white; }
+.redbull-market-gap-opportunity > span { color:#ffc906; }
+.redbull-market-gap-opportunity p { margin:0; font-size:.9rem; line-height:1.65; }
+.redbull-market-gap-sources { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin-top:16px; color:#526477; font-family:var(--app-font-mono); font-size:.51rem; }
+.redbull-market-gap-sources > span { color:#526477; }
+.redbull-market-gap-sources a { color:#526477; text-decoration:underline; text-underline-offset:3px; }
+.redbull-market-gap-sources a:hover { color:#c71946; }
+@media(max-width:760px) {
+ .redbull-market-gap { margin:0 15px 15px; padding:20px 14px; }
+ .redbull-market-gap-grid { grid-template-columns:1fr; gap:23px; margin-top:20px; }
+ .redbull-market-gap-opportunity { grid-template-columns:1fr; gap:8px; }
+}
