@@ -1620,6 +1620,22 @@ export function SpecAdsPage() {
             <div className="spec-brand-modal-panel-bottom"><span>RED BULL / BRAND OVERVIEW</span><span>{String(brandChapters.findIndex((chapter) => chapter.id === currentBrandChapter.id) + 1).padStart(2, '0')} — 03</span></div>
           </article>
         </div>
+        <section className="redbull-market-gap" aria-labelledby="redbull-market-gap-title">
+          <div className="redbull-market-gap-top"><span className="kicker">MARKET READ / INDIA</span><span>THE OPPORTUNITY</span></div>
+          <div className="redbull-market-gap-grid">
+            <div className="redbull-market-gap-lead">
+              <h3 id="redbull-market-gap-title">The category grew up.<br/><em>Has the brand moved with it?</em></h3>
+              <p>Red Bull helped make energy drinks aspirational in India. But the category it helped shape has changed: affordable challengers have widened access, while consumers are paying closer attention to what goes into their drinks.</p>
+            </div>
+            <div className="redbull-market-gap-points">
+              <article><span>01 / ACCESS</span><h4>Premium versus everyday</h4><p>Sting’s lower-priced packs helped take energy drinks beyond the premium niche. Red Bull’s opportunity is to make its value feel relevant beyond occasional, high-intensity consumption.</p></article>
+              <article><span>02 / EXPECTATIONS</span><h4>Energy with more choice</h4><p>Interest in low- and no-sugar beverages is rising in urban India. Clear product communication and meaningful choice matter more as consumers scrutinise ingredients.</p></article>
+              <article><span>03 / TRUST</span><h4>Big claims need clarity</h4><p>Regulatory scrutiny of energy-drink labels and functional claims makes transparent, responsible communication increasingly important.</p></article>
+            </div>
+          </div>
+          <div className="redbull-market-gap-opportunity"><span>THE STRATEGIC OPENING</span><p>Keep the adventure. Expand the occasions. Make Red Bull feel culturally present in the everyday lives of young people—not only in moments of extreme performance.</p></div>
+          <div className="redbull-market-gap-sources"><span>MARKET CONTEXT</span><a href="https://www.euromonitor.com/energy-drinks-in-india/report?id=574288&recid=9327607026909" target="_blank" rel="noreferrer">Euromonitor / Energy Drinks in India (2026)</a><a href="https://economictimes.indiatimes.com/industry/cons-products/food/let-there-be-lite-indias-new-motto-as-sweet-spot-shifts-to-low-no-sugar-drinks/articleshow/118461356.cms" target="_blank" rel="noreferrer">The Economic Times / Low- and no-sugar shift (2025)</a><a href="https://www.thirdbridge.com/en-us/about-us/media/perspectives/fssai-crackdown-indian-energy-drinks" target="_blank" rel="noreferrer">Third Bridge / Regulatory scrutiny (2026)</a></div>
+        </section>
         <section className="redbull-spec-showcase" aria-labelledby="redbull-spec-title">
           <div className="redbull-spec-heading"><span className="kicker">SPEC AD / CREATIVE CONCEPT</span><span>01 — FROM GOODBYE TO FLIGHT</span></div>
           <h3 id="redbull-spec-title">From goodbye<br/><em>to flight.</em></h3>
