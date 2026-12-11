@@ -51,6 +51,12 @@ export function HomePage() {
     <>What makes an idea <em>stay?</em></>,
   ];
   const [heroQuestion, setHeroQuestion] = useState(0);
+  const [homeChallenge, setHomeChallenge] = useState(0);
+  const homeChallenges = [
+    { title: 'Earn a pause, not just an impression.', copy: 'I would look at the audience’s habits, the category noise and the cues already competing for attention. The creative task is to find a relevant interruption — something distinctive that still feels true to the brand.', skills: ['Audience research', 'Behavioural insight', 'Concept development'] },
+    { title: 'Change the meaning, not just the message.', copy: 'I would investigate what people currently associate with the brand and why. Then I would build a story or demonstration that gives them a credible reason to see it differently.', skills: ['Consumer understanding', 'Research & analysis', 'Scriptwriting'] },
+    { title: 'Give the idea something to stick to.', copy: 'I would look for a repeatable verbal, visual or sonic cue that connects the brand to a meaningful moment. The aim is to make the idea recognisable and easy to recall beyond the first view.', skills: ['Psychology of memory', 'Storytelling', 'Audio-visual editing'] },
+  ];
 
   const handleHeroPointer = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return;
@@ -70,8 +76,8 @@ export function HomePage() {
     <main id="main-content" className="main-content">
       <section className="wrap hero reveal" onPointerMove={handleHeroPointer} onPointerLeave={resetHeroPointer} data-testid="section-home-hero">
         <div className="eyebrow">Psychology-led thinking × creative execution</div>
-        <h1><span className="hero-line hero-line-one">I STUDY <em>PEOPLE.</em></span><span className="hero-line hero-line-two">I TURN INSIGHT</span><span className="hero-line hero-line-three"><em>INTO IDEAS.</em></span></h1>
-        <p className="intro">Brands don't just need to be seen; they need to mean something to the people they want to reach. I use research and psychology to uncover the gap between what a brand says and what people experience, then turn that insight into creative concepts, scripts and visual stories. I bring analytical thinking to the problem and creative thinking to the solution.</p>
+        <h1><span className="hero-line hero-line-one">FIND THE <em>HUMAN</em></span><span className="hero-line hero-line-two">TRUTH.</span><span className="hero-line hero-line-three"><em>MAKE IT MATTER.</em></span></h1>
+        <p className="intro">I look for the human insight behind a brand’s challenge — then turn it into an idea people can notice, feel and remember. Research gives the idea its reason. Creativity gives it a form.</p>
         <div className="hero-visual">
           <div className="hero-visual-orbit hero-visual-orbit-one" />
           <div className="hero-visual-orbit hero-visual-orbit-two" />
@@ -96,6 +102,27 @@ export function HomePage() {
         <div className="hero-sticker" aria-label="Brand, people, ideas">BRAND<br />PEOPLE<br />IDEAS</div>
       </section>
 
+      <section className="home-problem-lab" aria-labelledby="home-problem-title">
+        <div className="home-problem-heading">
+          <div><span className="kicker">THE WAY I THINK / 01</span><h2 id="home-problem-title">Every brief has a<br/><em>human problem.</em></h2></div>
+          <p>Before asking “what should the ad look like?”, I want to know what needs to change for the person on the other side of it.</p>
+        </div>
+        <div className="home-problem-layout">
+          <div className="home-problem-choices" role="group" aria-label="Choose a brand communication problem">
+            <button type="button" className={homeChallenge===0?'is-active':''} aria-pressed={homeChallenge===0} onClick={()=>setHomeChallenge(0)}><span>01</span><strong>“Nobody notices us.”</strong><i>ATTENTION ↗</i></button>
+            <button type="button" className={homeChallenge===1?'is-active':''} aria-pressed={homeChallenge===1} onClick={()=>setHomeChallenge(1)}><span>02</span><strong>“That’s not how we want to be seen.”</strong><i>PERCEPTION ↗</i></button>
+            <button type="button" className={homeChallenge===2?'is-active':''} aria-pressed={homeChallenge===2} onClick={()=>setHomeChallenge(2)}><span>03</span><strong>“They forget us.”</strong><i>MEMORY ↗</i></button>
+          </div>
+          <article className="home-problem-response" aria-live="polite" key={homeChallenge}>
+            <div className="home-problem-response-top"><span>THE CREATIVE RESPONSE</span><b>0{homeChallenge+1} / 03</b></div>
+            <h3>{homeChallenges[homeChallenge].title}</h3>
+            <p>{homeChallenges[homeChallenge].copy}</p>
+            <div className="home-problem-skills"><span>TOOLS I BRING TO IT</span><div>{homeChallenges[homeChallenge].skills.map(skill=><b key={skill}>{skill}</b>)}</div></div>
+          </article>
+        </div>
+        <div className="home-method-strip"><span>RESEARCH</span><b>↗</b><span>HUMAN INSIGHT</span><b>↗</b><span>CREATIVE CONCEPT</span><b>↗</b><span>STORY / EXECUTION</span></div>
+      </section>
+
       <div className="home-ticker" aria-label="Psychology, culture, storytelling, people and ideas">
         <div className="home-ticker-track" aria-hidden="true">
           {Array.from({ length: 2 }).map((_, index) => (
@@ -112,7 +139,7 @@ export function HomePage() {
             <div className="kicker">THE CREATIVE ARCHIVE / START HERE</div>
             <h2 id="home-destinations-title">Explore the different sides of my work.</h2>
           </div>
-          <p>Psychology gives me questions. Creative practice gives me ways to explore them.</p>
+          <p>I use research to understand the person, then creative practice to shape the response.</p>
         </div>
 
         <div className="home-destinations-grid">
@@ -126,7 +153,7 @@ export function HomePage() {
           <Link href="/thinking" className="home-destination tone-coral" data-testid="home-destination-thinking">
             <span className="mono">02 / THE THINKING</span>
             <div className="home-destination-title"><h3>Psychology</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
-            <p>How I bring attention, emotion, persuasion and memory into a brand-first approach to advertising.</p>
+            <p>The psychology behind attention, emotion, persuasion and memory — and how it can inform a creative decision.</p>
             <span className="home-destination-cta">Explore the research <span aria-hidden="true">↗</span></span>
           </Link>
 
