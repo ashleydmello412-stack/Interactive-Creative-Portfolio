@@ -4661,9 +4661,9 @@
 .home-problem-heading h2 em { color:var(--coral); font-style:normal; }
 .home-problem-heading > p { max-width:340px; margin:0 0 5px; color:var(--muted-ink); }
 .perception-instrument { overflow:hidden; padding:clamp(17px,3vw,30px); border:1px solid var(--line); border-radius:22px; background:var(--paper); }
-.perception-panels { --gap-position:54%; position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:230px; overflow:hidden; border-radius:15px; background:linear-gradient(110deg,var(--lime) 0%,var(--coral) 100%); transition:background .2s ease; }
+.perception-panels { --gap-position:54%; position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:230px; overflow:hidden; border-radius:15px; background:linear-gradient(110deg,color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)) 0%,color-mix(in srgb,var(--coral) calc(100% - var(--gap-intensity,54%)),var(--lime) var(--gap-intensity,54%)) 100%); transition:background .2s ease; }
 .perception-panel { display:flex; flex-direction:column; justify-content:space-between; min-width:0; padding:clamp(20px,4vw,42px); color:var(--paper); }
-.perception-brand { background:linear-gradient(110deg,var(--lime) 0%,var(--coral) 100%); color:var(--ink); transition:background .18s ease; }
+.perception-brand { background:transparent; color:var(--ink); }
 .perception-audience { background:transparent; color:var(--ink); }
 .perception-panel > span { font-family:var(--app-font-mono); font-size:.62rem; letter-spacing:.1em; }
 .perception-panel strong { max-width:360px; font-size:clamp(1.6rem,4vw,3.5rem); line-height:.95; letter-spacing:-.07em; }
