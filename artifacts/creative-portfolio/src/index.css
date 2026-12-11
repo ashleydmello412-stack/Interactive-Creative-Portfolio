@@ -4661,30 +4661,30 @@
 .home-problem-heading h2 em { color:var(--coral); font-style:normal; }
 .home-problem-heading > p { max-width:340px; margin:0 0 5px; color:var(--muted-ink); }
 .perception-instrument { overflow:hidden; padding:clamp(17px,3vw,30px); border:1px solid var(--line); border-radius:22px; background:var(--paper); }
-.perception-panels { --gap-position:54%; position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:230px; overflow:hidden; border-radius:15px; background:var(--ink); }
+.perception-panels { --gap-position:54%; position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:230px; overflow:hidden; border-radius:15px; background:linear-gradient(110deg,var(--lime) 0%,var(--coral) 100%); transition:background .2s ease; }
 .perception-panel { display:flex; flex-direction:column; justify-content:space-between; min-width:0; padding:clamp(20px,4vw,42px); color:var(--paper); }
-.perception-brand { background:var(--ink); }
-.perception-audience { background:color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); color:var(--ink); transition:background .18s ease; }
+.perception-brand { background:linear-gradient(110deg,var(--lime) 0%,var(--coral) 100%); color:var(--ink); transition:background .18s ease; }
+.perception-audience { background:transparent; color:var(--ink); }
 .perception-panel > span { font-family:var(--app-font-mono); font-size:.62rem; letter-spacing:.1em; }
 .perception-panel strong { max-width:360px; font-size:clamp(1.6rem,4vw,3.5rem); line-height:.95; letter-spacing:-.07em; }
 .perception-panel small { font-family:var(--app-font-mono); font-size:.58rem; letter-spacing:.1em; }
-.perception-seam { position:absolute; z-index:1; top:0; bottom:0; left:var(--gap-position); display:flex; align-items:center; justify-content:center; width:2px; background:color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); transform:translateX(-50%); transition:left .12s ease,background .18s ease; }
-.perception-seam span { position:absolute; top:50%; left:50%; padding:8px 10px; border:1px solid color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); border-radius:999px; background:color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); color:var(--ink); font-family:var(--app-font-mono); font-size:.55rem; letter-spacing:.08em; white-space:nowrap; transform:translate(-50%,-50%) rotate(-90deg); }
+.perception-seam { position:absolute; z-index:1; top:0; bottom:0; left:var(--gap-position); display:flex; align-items:center; justify-content:center; width:2px; background:var(--ink); transform:translateX(-50%); transition:left .12s ease; }
+.perception-seam span { position:absolute; top:50%; left:50%; padding:8px 10px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--paper); font-family:var(--app-font-mono); font-size:.55rem; letter-spacing:.08em; white-space:nowrap; transform:translate(-50%,-50%) rotate(-90deg); }
 .perception-control { padding:25px 4px 8px; }
 .perception-control-heading,.perception-range-labels { display:flex; justify-content:space-between; gap:15px; }
 .perception-control-heading label,.perception-control-heading > span,.perception-range-labels { font-family:var(--app-font-mono); font-size:.61rem; letter-spacing:.09em; }
 .perception-control-heading label { font-weight:700; }
 .perception-control-heading > span { color:var(--muted-ink); }
 .perception-control-heading b { color:var(--coral); font-size:1rem; }
-.perception-control input[type=range] { display:block; width:100%; height:5px; margin:19px 0 10px; border-radius:99px; outline-offset:5px; appearance:none; -webkit-appearance:none; background:linear-gradient(to right,color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)) 0 var(--range-progress),var(--line) var(--range-progress) 100%); cursor:ew-resize; }
-.perception-control input[type=range]::-webkit-slider-thumb { width:22px; height:22px; border:4px solid var(--ink); border-radius:50%; appearance:none; -webkit-appearance:none; background:color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); box-shadow:0 0 0 1px var(--ink); }
+.perception-control input[type=range] { display:block; width:100%; height:5px; margin:19px 0 10px; border-radius:99px; outline-offset:5px; appearance:none; -webkit-appearance:none; background:linear-gradient(to right,var(--lime) 0%,var(--coral) 100%); cursor:ew-resize; }
+.perception-control input[type=range]::-webkit-slider-thumb { width:22px; height:22px; border:4px solid var(--ink); border-radius:50%; appearance:none; -webkit-appearance:none; background:var(--coral); box-shadow:0 0 0 1px var(--ink); }
 .perception-control input[type=range]::-moz-range-thumb { width:14px; height:14px; border:4px solid var(--ink); border-radius:50%; background:var(--lime); box-shadow:0 0 0 1px var(--ink); }
 .perception-range-labels { color:var(--muted-ink); font-size:.54rem; }
 .perception-reading { display:grid; grid-template-columns:155px 1fr 30px; align-items:start; gap:20px; margin-top:22px; padding:23px 0 5px; border-top:1px solid var(--line); }
-.perception-reading-index { padding-top:5px; color:color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); font-family:var(--app-font-mono); font-size:.6rem; letter-spacing:.1em; }
+.perception-reading-index { padding-top:5px; color:var(--coral); font-family:var(--app-font-mono); font-size:.6rem; letter-spacing:.1em; }
 .perception-reading h3 { margin:0 0 7px; font-size:clamp(1.35rem,2.8vw,2rem); letter-spacing:-.06em; }
 .perception-reading p { max-width:660px; margin:0; color:var(--muted-ink); font-size:.9rem; line-height:1.6; }
-.perception-reading-mark { color:color-mix(in srgb,var(--lime) calc(100% - var(--gap-intensity,54%)),var(--coral) var(--gap-intensity,54%)); font-size:1.7rem; }
+.perception-reading-mark { color:var(--coral); font-size:1.7rem; }
 .perception-note { margin:19px 0 0; color:var(--muted-ink); font-size:.75rem; }
 @media(max-width:760px) {
  .home-problem-lab { padding:52px 22px 42px; }
