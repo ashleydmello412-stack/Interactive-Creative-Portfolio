@@ -71,7 +71,7 @@ export function HomePage() {
       <section className="wrap hero reveal" onPointerMove={handleHeroPointer} onPointerLeave={resetHeroPointer} data-testid="section-home-hero">
         <div className="eyebrow">Psychology-led thinking × creative execution</div>
         <h1><span className="hero-line hero-line-one">I STUDY <em>PEOPLE.</em></span><span className="hero-line hero-line-two">I TURN INSIGHT</span><span className="hero-line hero-line-three"><em>INTO IDEAS.</em></span></h1>
-        <p className="intro">I want to bring psychology and creative practice together to build advertising that earns attention, creates emotion, persuades with purpose and stays in memory. It starts with understanding what a brand stands for — and the people it hopes to reach.</p>
+        <p className="intro">Brands don't just need to be seen; they need to mean something to the people they want to reach. I use research and psychology to uncover the gap between what a brand says and what people experience, then turn that insight into creative concepts, scripts and visual stories. I bring analytical thinking to the problem and creative thinking to the solution.</p>
         <div className="hero-visual">
           <div className="hero-visual-orbit hero-visual-orbit-one" />
           <div className="hero-visual-orbit hero-visual-orbit-two" />
@@ -869,13 +869,13 @@ export function ThinkingPage() {
     <header className="page-intro thinking-intro thinking-compact-intro">
       <div className="kicker">02 / THE THINKING</div>
       <h1 className="page-title">Psychology, people<br />&amp; the ideas between.</h1>
-      <p>I use psychology to ask better questions about people — then bring those questions into creative storytelling and advertising.</p>
+      <p>I approach advertising as a problem to solve: understand what the brand needs, investigate what the audience thinks and feels, then build a creative response. Psychology and research help me find the insight; concept development, scriptwriting and production help me bring it to life.</p>
     </header>
 
     <section className="thinking-principle thinking-principle-compact">
       <div className="kicker">MY STARTING POINT</div>
       <h2>Start with the brand.<br /><em>Then understand the people.</em></h2>
-      <p>A campaign should respond to what a brand needs to achieve — whether that is awareness, a shift in perception, a new association or stronger loyalty. There is no one formula for every brief.</p>
+      <p>A strong idea is not just clever; it answers a real communication problem. I use audience understanding, research and available evidence to decide what needs to change, then develop a creative direction that gives the brand a relevant way to do it. The solution should be imaginative, but the thinking behind it should be clear.</p>
     </section>
 
     <section className="thinking-lenses thinking-compact-section" aria-labelledby="lenses-title">
@@ -1139,7 +1139,7 @@ export function AboutPage() {
     <section className="about-vibrant-intro">
       <div className="about-vibrant-side-label"><span className="kicker">THE SHORT STORY</span><span className="about-vibrant-side-number">01 / 04</span></div>
       <div className="about-vibrant-intro-copy">
-        <p className="about-vibrant-lead">Somewhere between a psychology lecture and a theatre rehearsal, I realised I really like understanding how people tick — and then finding creative ways to communicate with them.</p>
+        <p className="about-vibrant-lead">I’m interested in the space between why people respond and what makes an idea worth responding to. I like using research to make sense of people, then using creativity to turn those findings into stories and experiences that communicate with purpose.</p>
         <div className="about-vibrant-paragraphs">
           <p>I'm in my third year of B.Sc. Psychology at CHRIST. I like the questions psychology opens up: what people notice, what they remember, what influences a decision, and how the same message can mean different things to different people.</p>
           <p>Outside class, I've spent a lot of time around theatre. I began with acting and mime, then gradually got pulled into scripting, direction and the behind-the-scenes details that make a performance work. I like that theatre is equal parts planning and improvising — you can prepare everything, and an audience will still surprise you.</p>
