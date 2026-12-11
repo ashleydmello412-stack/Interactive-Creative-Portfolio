@@ -108,7 +108,7 @@ export function HomePage() {
           <p>Before asking “what should the ad look like?”, I want to know what needs to change for the person on the other side of it.</p>
         </div>
         <div className="perception-instrument">
-          <div className="perception-panels" style={{'--gap-position': `${perceptionGap}%`, '--gap-intensity': `${perceptionGap}%`} as React.CSSProperties}>
+          <div className="perception-panels" style={{'--gap-position': `${perceptionGap}%`, '--gap-intensity': `${perceptionGap}%`, '--gradient-start': `${100-perceptionGap}%`, '--gradient-end': `${perceptionGap}%`} as React.CSSProperties}>
             <div className="perception-panel perception-brand"><span>01 / BRAND INTENTION</span><strong>“We’re premium.”</strong><small>QUALITY · TRUST · CRAFT</small></div>
             <div className="perception-seam" aria-hidden="true"><span>THE GAP</span></div>
             <div className="perception-panel perception-audience"><span>02 / AUDIENCE TAKEAWAY</span><strong>“That means expensive.”</strong><small>PRICE · ACCESS · VALUE</small></div>
