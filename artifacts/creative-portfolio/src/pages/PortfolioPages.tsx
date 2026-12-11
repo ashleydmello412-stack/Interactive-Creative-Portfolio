@@ -51,12 +51,12 @@ export function HomePage() {
     <>What makes an idea <em>stay?</em></>,
   ];
   const [heroQuestion, setHeroQuestion] = useState(0);
-  const [homeChallenge, setHomeChallenge] = useState(0);
-  const homeChallenges = [
-    { title: 'Earn a pause, not just an impression.', copy: 'I would look at the audience’s habits, the category noise and the cues already competing for attention. The creative task is to find a relevant interruption — something distinctive that still feels true to the brand.', skills: ['Audience research', 'Behavioural insight', 'Concept development'] },
-    { title: 'Change the meaning, not just the message.', copy: 'I would investigate what people currently associate with the brand and why. Then I would build a story or demonstration that gives them a credible reason to see it differently.', skills: ['Consumer understanding', 'Research & analysis', 'Scriptwriting'] },
-    { title: 'Give the idea something to stick to.', copy: 'I would look for a repeatable verbal, visual or sonic cue that connects the brand to a meaningful moment. The aim is to make the idea recognisable and easy to recall beyond the first view.', skills: ['Psychology of memory', 'Storytelling', 'Audio-visual editing'] },
-  ];
+  const [perceptionGap, setPerceptionGap] = useState(54);
+  const gapReading = perceptionGap < 30
+    ? { label: 'CLOSE ALIGNMENT', title: 'The message is landing.', copy: 'The brand promise and the audience takeaway are relatively close. The opportunity now is to make the experience distinctive enough to be remembered.' }
+    : perceptionGap < 70
+      ? { label: 'A MEANINGFUL GAP', title: 'The intention needs translating.', copy: 'People can recognise what the brand is saying, but the meaning is not quite carrying across. Research can uncover what is getting lost between the two.' }
+      : { label: 'A WIDE PERCEPTION GAP', title: 'The audience is hearing something else.', copy: 'The brand’s intended meaning and its audience’s interpretation are far apart. The first creative move is not a louder message — it is understanding why.' };
 
   const handleHeroPointer = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return;
@@ -107,20 +107,24 @@ export function HomePage() {
           <div><span className="kicker">THE WAY I THINK / 01</span><h2 id="home-problem-title">Every brief has a<br/><em>human problem.</em></h2></div>
           <p>Before asking “what should the ad look like?”, I want to know what needs to change for the person on the other side of it.</p>
         </div>
-        <div className="home-problem-layout">
-          <div className="home-problem-choices" role="group" aria-label="Choose a brand communication problem">
-            <button type="button" className={homeChallenge===0?'is-active':''} aria-pressed={homeChallenge===0} onClick={()=>setHomeChallenge(0)}><span>01</span><strong>“Nobody notices us.”</strong><i>ATTENTION ↗</i></button>
-            <button type="button" className={homeChallenge===1?'is-active':''} aria-pressed={homeChallenge===1} onClick={()=>setHomeChallenge(1)}><span>02</span><strong>“That’s not how we want to be seen.”</strong><i>PERCEPTION ↗</i></button>
-            <button type="button" className={homeChallenge===2?'is-active':''} aria-pressed={homeChallenge===2} onClick={()=>setHomeChallenge(2)}><span>03</span><strong>“They forget us.”</strong><i>MEMORY ↗</i></button>
+        <div className="perception-instrument">
+          <div className="perception-panels" style={{'--gap-position': `${perceptionGap}%`} as React.CSSProperties}>
+            <div className="perception-panel perception-brand"><span>01 / BRAND INTENTION</span><strong>“We’re premium.”</strong><small>QUALITY · TRUST · CRAFT</small></div>
+            <div className="perception-seam" aria-hidden="true"><span>THE GAP</span></div>
+            <div className="perception-panel perception-audience"><span>02 / AUDIENCE TAKEAWAY</span><strong>“That means expensive.”</strong><small>PRICE · ACCESS · VALUE</small></div>
           </div>
-          <article className="home-problem-response" aria-live="polite" key={homeChallenge}>
-            <div className="home-problem-response-top"><span>THE CREATIVE RESPONSE</span><b>0{homeChallenge+1} / 03</b></div>
-            <h3>{homeChallenges[homeChallenge].title}</h3>
-            <p>{homeChallenges[homeChallenge].copy}</p>
-            <div className="home-problem-skills"><span>TOOLS I BRING TO IT</span><div>{homeChallenges[homeChallenge].skills.map(skill=><b key={skill}>{skill}</b>)}</div></div>
+          <div className="perception-control">
+            <div className="perception-control-heading"><label htmlFor="perception-gap-range">MOVE THE MEANING</label><span>DRAG TO EXPLORE THE GAP <b aria-hidden="true">↔</b></span></div>
+            <input id="perception-gap-range" type="range" min="0" max="100" value={perceptionGap} onChange={(event)=>setPerceptionGap(Number(event.target.value))} style={{'--range-progress': `${perceptionGap}%`} as React.CSSProperties} />
+            <div className="perception-range-labels"><span>ALIGNED</span><span>MISUNDERSTOOD</span></div>
+          </div>
+          <article className="perception-reading" aria-live="polite">
+            <span className="perception-reading-index">{gapReading.label}</span>
+            <div><h3>{gapReading.title}</h3><p>{gapReading.copy}</p></div>
+            <span className="perception-reading-mark" aria-hidden="true">↗</span>
           </article>
+          <p className="perception-note">A small thought experiment in consumer perception. The interesting question is not what a brand intends to say, but what people actually take away.</p>
         </div>
-        <div className="home-method-strip"><span>RESEARCH</span><b>↗</b><span>HUMAN INSIGHT</span><b>↗</b><span>CREATIVE CONCEPT</span><b>↗</b><span>STORY / EXECUTION</span></div>
       </section>
 
       <div className="home-ticker" aria-label="Psychology, culture, storytelling, people and ideas">
