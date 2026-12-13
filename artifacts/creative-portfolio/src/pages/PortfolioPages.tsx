@@ -44,19 +44,13 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
   );
 }
 
-
-function ProjectIndexRow({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  return (
-    <Link href={`/work/${project.slug}`} className={`project-index-row ${project.tone}`} data-testid={`link-project-${project.slug}`}>
-      <span className="project-index-number">{String(index + 1).padStart(2, '0')}</span>
-      <span className="project-index-main"><strong>{project.title}</strong><small>{project.roles.slice(0, 3).join(' / ')}</small></span>
-      <span className="project-index-meta"><small>{project.tags.slice(0, 2).join(' · ')}</small><small>{project.period ?? 'PROJECT ARCHIVE'}</small></span>
-      <span className="project-index-arrow" aria-hidden="true">↗</span>
-    </Link>
-  );
-}
-
 export function HomePage() {
+  const heroQuestions = [
+    <>What makes <em>people</em> feel something?</>,
+    <>What earns a <em>second look?</em></>,
+    <>What makes an idea <em>stay?</em></>,
+  ];
+  const [heroQuestion, setHeroQuestion] = useState(0);
   const [perceptionGap, setPerceptionGap] = useState(54);
   const gapReading = perceptionGap < 30
     ? { label: 'CLOSE ALIGNMENT', title: 'The message is landing.', copy: 'The brand promise and the audience takeaway are relatively close. The opportunity now is to make the experience distinctive enough to be remembered.' }
@@ -84,17 +78,28 @@ export function HomePage() {
         <div className="eyebrow">Psychology-led thinking × creative execution</div>
         <h1><span className="hero-line hero-line-one">FIND THE <em>HUMAN</em></span><span className="hero-line hero-line-two">TRUTH.</span><span className="hero-line hero-line-three"><em>MAKE IT MATTER.</em></span></h1>
         <p className="intro">I look for the human insight behind a brand’s challenge — then turn it into an idea people can notice, feel and remember. Research gives the idea its reason. Creativity gives it a form.</p>
-        <div className="hero-side">
-          <span className="hero-side-index">INDEPENDENT CREATIVE PRACTICE<br />BENGALURU / INDIA</span>
-          <div className="hero-side-word" aria-hidden="true">PEOPLE<span>↘</span></div>
-          <p>Psychology is how I look closer.<br />Creative work is what I do with it.</p>
-          <span className="hero-side-foot">RESEARCH — STORY — EXECUTION</span>
+        <div className="hero-visual">
+          <div className="hero-visual-orbit hero-visual-orbit-one" />
+          <div className="hero-visual-orbit hero-visual-orbit-two" />
+          <div className="hero-visual-card hero-visual-card-back">
+            <span className="hero-visual-card-label">THE PROCESS</span>
+            <strong>Notice.<br />Connect.<br />Create.</strong>
+            <small>PEOPLE / CULTURE / IDEAS</small>
+          </div>
+          <div className="hero-visual-card hero-visual-card-main">
+            <span className="hero-visual-card-label">START WITH A QUESTION</span>
+            <strong>{heroQuestions[heroQuestion]}</strong>
+            <div className="hero-visual-card-foot"><span>HUMAN INSIGHT</span><button type="button" aria-label="Show another creative question" onClick={() => setHeroQuestion((current) => (current + 1) % heroQuestions.length)}>↻</button></div>
+          </div>
+          <span className="hero-visual-spark hero-visual-spark-one">✳</span>
+          <span className="hero-visual-spark hero-visual-spark-two">•</span>
         </div>
         <div className="hero-bottom">
           <Link className="button" href="/work" data-testid="link-explore-work">Explore the work <ArrowDownRight size={17} aria-hidden="true" /></Link>
           <Link className="hero-secondary" href="/about" data-testid="link-home-about">A little about me <ArrowRight size={16} aria-hidden="true" /></Link>
           <span className="hero-meta">B.Sc. Psychology · Creative practice</span>
         </div>
+        <div className="hero-sticker" aria-label="Brand, people, ideas">BRAND<br />PEOPLE<br />IDEAS</div>
       </section>
 
       <section className="home-problem-lab" aria-labelledby="home-problem-title">
@@ -141,14 +146,35 @@ export function HomePage() {
           <p>I use research to understand the person, then creative practice to shape the response.</p>
         </div>
 
-        <div className="home-destination-index">
-          <Link href="/work" className="home-index-row"><span>01</span><strong>Work</strong><small>Performance / Production / Creative practice</small><b>↗</b></Link>
-          <Link href="/spec-ads" className="home-index-row"><span>02</span><strong>Spec ads</strong><small>Campaign ideas / Concepts / Storyboards</small><b>↗</b></Link>
-          <Link href="/thinking" className="home-index-row"><span>03</span><strong>Psychology</strong><small>Consumer behaviour / Attention / Persuasion</small><b>↗</b></Link>
-          <Link href="/about" className="home-index-row"><span>04</span><strong>About</strong><small>People / Practice / Perspective</small><b>↗</b></Link>
-          <Link href="/contact" className="home-index-row"><span>05</span><strong>Contact</strong><small>Conversations / Collaborations / Opportunities</small><b>↗</b></Link>
-        </div>
+        <div className="home-destinations-grid">
+          <Link href="/work" className="home-destination tone-lime" data-testid="home-destination-work">
+            <span className="mono">01 / THE ARCHIVE</span>
+            <div className="home-destination-title"><h3>Work</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
+            <p>Theatre, performance and production projects, with roles and details kept to what can be verified.</p>
+            <span className="home-destination-cta">Explore projects <span aria-hidden="true">↗</span></span>
+          </Link>
 
+          <Link href="/thinking" className="home-destination tone-coral" data-testid="home-destination-thinking">
+            <span className="mono">02 / THE THINKING</span>
+            <div className="home-destination-title"><h3>Psychology</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
+            <p>The psychology behind attention, emotion, persuasion and memory — and how it can inform a creative decision.</p>
+            <span className="home-destination-cta">Explore the research <span aria-hidden="true">↗</span></span>
+          </Link>
+
+          <Link href="/about" className="home-destination tone-blue" data-testid="home-destination-about">
+            <span className="mono">03 / THE PERSON</span>
+            <div className="home-destination-title"><h3>About</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
+            <p>The psychology behind my thinking, and the theatre and production experience that shapes how I tell stories.</p>
+            <span className="home-destination-cta">Get to know me <span aria-hidden="true">↗</span></span>
+          </Link>
+
+          <Link href="/contact" className="home-destination tone-dark" data-testid="home-destination-contact">
+            <span className="mono">04 / THE NEXT THING</span>
+            <div className="home-destination-title"><h3>Contact</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
+            <p>For conversations around creative advertising, consumer insights and production opportunities.</p>
+            <span className="home-destination-cta">Start a conversation <span aria-hidden="true">↗</span></span>
+          </Link>
+        </div>
       </section>
     </main>
   );
@@ -173,15 +199,14 @@ export function WorkPage() {
   }), [filter, query]);
   return (
     <main className="main-content wrap" id="main-content">
-      <header className="page-intro work-intro work-editorial-intro">
+      <header className="page-intro work-intro">
         <div className="kicker">CREATIVE ARCHIVE / SELECTED WORK</div>
-        <h1 className="page-title">Ideas take <em>many</em> forms.</h1>
-        <p>A living archive of performance, production and creative experiments. Pick a piece and step inside the process.</p>
+        <h1 className="page-title">A closer look at the work.</h1>
+        <p>A collection of performance and production projects, with the roles, contributions and materials documented as they are verified.</p>
         <div className="work-intro-meta">
           <span><strong>06</strong> PROJECTS</span>
           <span>PERFORMANCE · PRODUCTION · CREATIVE PRACTICE</span>
         </div>
-        <div className="work-intro-aside"><span>SCROLL TO EXPLORE</span><span className="work-intro-aside-mark">↓</span><span>01 — 06</span></div>
       </header>
       <div className="archive-toolbar" data-testid="work-toolbar">
         <label className="search-wrap">
@@ -192,9 +217,8 @@ export function WorkPage() {
           {categories.map((category) => <button key={category} type="button" className="filter-button" aria-pressed={filter === category} onClick={() => setFilter(category)} data-testid={`filter-${category.toLowerCase().replaceAll(' ', '-')}`}>{category}</button>)}
         </div>
       </div>
-      <div className="archive-gallery-heading"><span className="kicker">THE PROJECT WALL</span><span className="archive-gallery-hint">HOVER TO PREVIEW · SELECT TO EXPLORE ↗</span></div>
       <p className="status" aria-live="polite" data-testid="text-project-count">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} shown</p>
-      {filtered.length ? <div className="project-index-list" data-testid="grid-projects">{filtered.map((project, index) => <ProjectIndexRow project={project} index={index} key={project.slug} />)}</div> : <div className="empty-results" data-testid="empty-project-results"><strong>No projects match that search.</strong><p style={{ margin: '8px 0 0' }}>Try a different word or clear the filters.</p><button className="button" type="button" onClick={() => { setFilter('All work'); setQuery(''); }} data-testid="button-clear-filters" style={{ marginTop: 16 }}>Clear filters</button></div>}
+      {filtered.length ? <div className="project-grid" data-testid="grid-projects">{filtered.map((project, index) => <ProjectCard project={project} index={index} key={project.slug} />)}</div> : <div className="empty-results" data-testid="empty-project-results"><strong>No projects match that search.</strong><p style={{ margin: '8px 0 0' }}>Try a different word or clear the filters.</p><button className="button" type="button" onClick={() => { setFilter('All work'); setQuery(''); }} data-testid="button-clear-filters" style={{ marginTop: 16 }}>Clear filters</button></div>}
       <section className="archive-range" aria-labelledby="archive-range-title">
         <div className="kicker">ACROSS THE ARCHIVE</div>
         <h2 id="archive-range-title">Different roles. One interest in how a story reaches people.</h2>
