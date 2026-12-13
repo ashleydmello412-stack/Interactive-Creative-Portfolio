@@ -44,6 +44,18 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
   );
 }
 
+
+function ProjectIndexRow({ project, index }: { project: (typeof projects)[number]; index: number }) {
+  return (
+    <Link href={`/work/${project.slug}`} className={`project-index-row ${project.tone}`} data-testid={`link-project-${project.slug}`}>
+      <span className="project-index-number">{String(index + 1).padStart(2, '0')}</span>
+      <span className="project-index-main"><strong>{project.title}</strong><small>{project.roles.slice(0, 3).join(' / ')}</small></span>
+      <span className="project-index-meta"><small>{project.tags.slice(0, 2).join(' · ')}</small><small>{project.period ?? 'PROJECT ARCHIVE'}</small></span>
+      <span className="project-index-arrow" aria-hidden="true">↗</span>
+    </Link>
+  );
+}
+
 export function HomePage() {
   const heroQuestions = [
     <>What makes <em>people</em> feel something?</>,
@@ -146,35 +158,14 @@ export function HomePage() {
           <p>I use research to understand the person, then creative practice to shape the response.</p>
         </div>
 
-        <div className="home-destinations-grid">
-          <Link href="/work" className="home-destination tone-lime" data-testid="home-destination-work">
-            <span className="mono">01 / THE ARCHIVE</span>
-            <div className="home-destination-title"><h3>Work</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
-            <p>Theatre, performance and production projects, with roles and details kept to what can be verified.</p>
-            <span className="home-destination-cta">Explore projects <span aria-hidden="true">↗</span></span>
-          </Link>
-
-          <Link href="/thinking" className="home-destination tone-coral" data-testid="home-destination-thinking">
-            <span className="mono">02 / THE THINKING</span>
-            <div className="home-destination-title"><h3>Psychology</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
-            <p>The psychology behind attention, emotion, persuasion and memory — and how it can inform a creative decision.</p>
-            <span className="home-destination-cta">Explore the research <span aria-hidden="true">↗</span></span>
-          </Link>
-
-          <Link href="/about" className="home-destination tone-blue" data-testid="home-destination-about">
-            <span className="mono">03 / THE PERSON</span>
-            <div className="home-destination-title"><h3>About</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
-            <p>The psychology behind my thinking, and the theatre and production experience that shapes how I tell stories.</p>
-            <span className="home-destination-cta">Get to know me <span aria-hidden="true">↗</span></span>
-          </Link>
-
-          <Link href="/contact" className="home-destination tone-dark" data-testid="home-destination-contact">
-            <span className="mono">04 / THE NEXT THING</span>
-            <div className="home-destination-title"><h3>Contact</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
-            <p>For conversations around creative advertising, consumer insights and production opportunities.</p>
-            <span className="home-destination-cta">Start a conversation <span aria-hidden="true">↗</span></span>
-          </Link>
+        <div className="home-destination-index">
+          <Link href="/work" className="home-index-row"><span>01</span><strong>Work</strong><small>Performance / Production / Creative practice</small><b>↗</b></Link>
+          <Link href="/spec-ads" className="home-index-row"><span>02</span><strong>Spec ads</strong><small>Campaign ideas / Concepts / Storyboards</small><b>↗</b></Link>
+          <Link href="/thinking" className="home-index-row"><span>03</span><strong>Psychology</strong><small>Consumer behaviour / Attention / Persuasion</small><b>↗</b></Link>
+          <Link href="/about" className="home-index-row"><span>04</span><strong>About</strong><small>People / Practice / Perspective</small><b>↗</b></Link>
+          <Link href="/contact" className="home-index-row"><span>05</span><strong>Contact</strong><small>Conversations / Collaborations / Opportunities</small><b>↗</b></Link>
         </div>
+
       </section>
     </main>
   );
@@ -220,7 +211,7 @@ export function WorkPage() {
       </div>
       <div className="archive-gallery-heading"><span className="kicker">THE PROJECT WALL</span><span className="archive-gallery-hint">HOVER TO PREVIEW · SELECT TO EXPLORE ↗</span></div>
       <p className="status" aria-live="polite" data-testid="text-project-count">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} shown</p>
-      {filtered.length ? <div className="project-grid project-wall" data-testid="grid-projects">{filtered.map((project, index) => <ProjectCard project={project} index={index} key={project.slug} />)}</div> : <div className="empty-results" data-testid="empty-project-results"><strong>No projects match that search.</strong><p style={{ margin: '8px 0 0' }}>Try a different word or clear the filters.</p><button className="button" type="button" onClick={() => { setFilter('All work'); setQuery(''); }} data-testid="button-clear-filters" style={{ marginTop: 16 }}>Clear filters</button></div>}
+      {filtered.length ? <div className="project-index-list" data-testid="grid-projects">{filtered.map((project, index) => <ProjectIndexRow project={project} index={index} key={project.slug} />)}</div> : <div className="empty-results" data-testid="empty-project-results"><strong>No projects match that search.</strong><p style={{ margin: '8px 0 0' }}>Try a different word or clear the filters.</p><button className="button" type="button" onClick={() => { setFilter('All work'); setQuery(''); }} data-testid="button-clear-filters" style={{ marginTop: 16 }}>Clear filters</button></div>}
       <section className="archive-range" aria-labelledby="archive-range-title">
         <div className="kicker">ACROSS THE ARCHIVE</div>
         <h2 id="archive-range-title">Different roles. One interest in how a story reaches people.</h2>
