@@ -57,12 +57,6 @@ function ProjectIndexRow({ project, index }: { project: (typeof projects)[number
 }
 
 export function HomePage() {
-  const heroQuestions = [
-    <>What makes <em>people</em> feel something?</>,
-    <>What earns a <em>second look?</em></>,
-    <>What makes an idea <em>stay?</em></>,
-  ];
-  const [heroQuestion, setHeroQuestion] = useState(0);
   const [perceptionGap, setPerceptionGap] = useState(54);
   const gapReading = perceptionGap < 30
     ? { label: 'CLOSE ALIGNMENT', title: 'The message is landing.', copy: 'The brand promise and the audience takeaway are relatively close. The opportunity now is to make the experience distinctive enough to be remembered.' }
