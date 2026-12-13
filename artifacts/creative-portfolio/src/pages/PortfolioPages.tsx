@@ -199,14 +199,15 @@ export function WorkPage() {
   }), [filter, query]);
   return (
     <main className="main-content wrap" id="main-content">
-      <header className="page-intro work-intro">
+      <header className="page-intro work-intro work-editorial-intro">
         <div className="kicker">CREATIVE ARCHIVE / SELECTED WORK</div>
-        <h1 className="page-title">A closer look at the work.</h1>
-        <p>A collection of performance and production projects, with the roles, contributions and materials documented as they are verified.</p>
+        <h1 className="page-title">Ideas take <em>many</em> forms.</h1>
+        <p>A living archive of performance, production and creative experiments. Pick a piece and step inside the process.</p>
         <div className="work-intro-meta">
           <span><strong>06</strong> PROJECTS</span>
           <span>PERFORMANCE · PRODUCTION · CREATIVE PRACTICE</span>
         </div>
+        <div className="work-intro-aside"><span>SCROLL TO EXPLORE</span><span className="work-intro-aside-mark">↓</span><span>01 — 06</span></div>
       </header>
       <div className="archive-toolbar" data-testid="work-toolbar">
         <label className="search-wrap">
@@ -217,8 +218,9 @@ export function WorkPage() {
           {categories.map((category) => <button key={category} type="button" className="filter-button" aria-pressed={filter === category} onClick={() => setFilter(category)} data-testid={`filter-${category.toLowerCase().replaceAll(' ', '-')}`}>{category}</button>)}
         </div>
       </div>
+      <div className="archive-gallery-heading"><span className="kicker">THE PROJECT WALL</span><span className="archive-gallery-hint">HOVER TO PREVIEW · SELECT TO EXPLORE ↗</span></div>
       <p className="status" aria-live="polite" data-testid="text-project-count">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} shown</p>
-      {filtered.length ? <div className="project-grid" data-testid="grid-projects">{filtered.map((project, index) => <ProjectCard project={project} index={index} key={project.slug} />)}</div> : <div className="empty-results" data-testid="empty-project-results"><strong>No projects match that search.</strong><p style={{ margin: '8px 0 0' }}>Try a different word or clear the filters.</p><button className="button" type="button" onClick={() => { setFilter('All work'); setQuery(''); }} data-testid="button-clear-filters" style={{ marginTop: 16 }}>Clear filters</button></div>}
+      {filtered.length ? <div className="project-grid project-wall" data-testid="grid-projects">{filtered.map((project, index) => <ProjectCard project={project} index={index} key={project.slug} />)}</div> : <div className="empty-results" data-testid="empty-project-results"><strong>No projects match that search.</strong><p style={{ margin: '8px 0 0' }}>Try a different word or clear the filters.</p><button className="button" type="button" onClick={() => { setFilter('All work'); setQuery(''); }} data-testid="button-clear-filters" style={{ marginTop: 16 }}>Clear filters</button></div>}
       <section className="archive-range" aria-labelledby="archive-range-title">
         <div className="kicker">ACROSS THE ARCHIVE</div>
         <h2 id="archive-range-title">Different roles. One interest in how a story reaches people.</h2>
