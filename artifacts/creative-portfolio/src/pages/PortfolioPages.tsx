@@ -90,28 +90,17 @@ export function HomePage() {
         <div className="eyebrow">Psychology-led thinking × creative execution</div>
         <h1><span className="hero-line hero-line-one">FIND THE <em>HUMAN</em></span><span className="hero-line hero-line-two">TRUTH.</span><span className="hero-line hero-line-three"><em>MAKE IT MATTER.</em></span></h1>
         <p className="intro">I look for the human insight behind a brand’s challenge — then turn it into an idea people can notice, feel and remember. Research gives the idea its reason. Creativity gives it a form.</p>
-        <div className="hero-visual">
-          <div className="hero-visual-orbit hero-visual-orbit-one" />
-          <div className="hero-visual-orbit hero-visual-orbit-two" />
-          <div className="hero-visual-card hero-visual-card-back">
-            <span className="hero-visual-card-label">THE PROCESS</span>
-            <strong>Notice.<br />Connect.<br />Create.</strong>
-            <small>PEOPLE / CULTURE / IDEAS</small>
-          </div>
-          <div className="hero-visual-card hero-visual-card-main">
-            <span className="hero-visual-card-label">START WITH A QUESTION</span>
-            <strong>{heroQuestions[heroQuestion]}</strong>
-            <div className="hero-visual-card-foot"><span>HUMAN INSIGHT</span><button type="button" aria-label="Show another creative question" onClick={() => setHeroQuestion((current) => (current + 1) % heroQuestions.length)}>↻</button></div>
-          </div>
-          <span className="hero-visual-spark hero-visual-spark-one">✳</span>
-          <span className="hero-visual-spark hero-visual-spark-two">•</span>
+        <div className="hero-side">
+          <span className="hero-side-index">INDEPENDENT CREATIVE PRACTICE<br />BENGALURU / INDIA</span>
+          <div className="hero-side-word" aria-hidden="true">PEOPLE<span>↘</span></div>
+          <p>Psychology is how I look closer.<br />Creative work is what I do with it.</p>
+          <span className="hero-side-foot">RESEARCH — STORY — EXECUTION</span>
         </div>
         <div className="hero-bottom">
           <Link className="button" href="/work" data-testid="link-explore-work">Explore the work <ArrowDownRight size={17} aria-hidden="true" /></Link>
           <Link className="hero-secondary" href="/about" data-testid="link-home-about">A little about me <ArrowRight size={16} aria-hidden="true" /></Link>
           <span className="hero-meta">B.Sc. Psychology · Creative practice</span>
         </div>
-        <div className="hero-sticker" aria-label="Brand, people, ideas">BRAND<br />PEOPLE<br />IDEAS</div>
       </section>
 
       <section className="home-problem-lab" aria-labelledby="home-problem-title">
