@@ -53,10 +53,10 @@ export function HomePage() {
   const [heroQuestion, setHeroQuestion] = useState(0);
   const [perceptionGap, setPerceptionGap] = useState(54);
   const gapReading = perceptionGap < 30
-    ? { label: 'Close alignment', title: 'The message is landing.', copy: 'The brand promise and the audience takeaway are relatively close. The opportunity now is to make the experience distinctive enough to be remembered.' }
+    ? { label: 'CLOSE ALIGNMENT', title: 'The message is landing.', copy: 'The brand promise and the audience takeaway are relatively close. The opportunity now is to make the experience distinctive enough to be remembered.' }
     : perceptionGap < 70
-      ? { label: 'A meaningful gap', title: 'The intention needs translating.', copy: 'People can recognise what the brand is saying, but the meaning is not quite carrying across. Research can uncover what is getting lost between the two.' }
-      : { label: 'A wide perception gap', title: 'The audience is hearing something else.', copy: 'The brand’s intended meaning and its audience’s interpretation are far apart. The first creative move is not a louder message — it is understanding why.' };
+      ? { label: 'A MEANINGFUL GAP', title: 'The intention needs translating.', copy: 'People can recognise what the brand is saying, but the meaning is not quite carrying across. Research can uncover what is getting lost between the two.' }
+      : { label: 'A WIDE PERCEPTION GAP', title: 'The audience is hearing something else.', copy: 'The brand’s intended meaning and its audience’s interpretation are far apart. The first creative move is not a louder message — it is understanding why.' };
 
   const handleHeroPointer = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return;
@@ -76,44 +76,47 @@ export function HomePage() {
     <main id="main-content" className="main-content">
       <section className="wrap hero reveal" onPointerMove={handleHeroPointer} onPointerLeave={resetHeroPointer} data-testid="section-home-hero">
         <div className="eyebrow">Psychology-led thinking × creative execution</div>
-        <h1><span className="hero-line hero-line-one">Find the <em>human</em></span><span className="hero-line hero-line-two">truth</span><span className="hero-line hero-line-three"><em>make it matter</em></span></h1>
+        <h1><span className="hero-line hero-line-one">FIND THE <em>HUMAN</em></span><span className="hero-line hero-line-two">TRUTH.</span><span className="hero-line hero-line-three"><em>MAKE IT MATTER.</em></span></h1>
         <p className="intro">I look for the human insight behind a brand’s challenge — then turn it into an idea people can notice, feel and remember. Research gives the idea its reason. Creativity gives it a form.</p>
         <div className="hero-visual">
           <div className="hero-visual-orbit hero-visual-orbit-one" />
           <div className="hero-visual-orbit hero-visual-orbit-two" />
           <div className="hero-visual-card hero-visual-card-back">
-            <span className="hero-visual-card-label">The process</span>
+            <span className="hero-visual-card-label">THE PROCESS</span>
             <strong>Notice.<br />Connect.<br />Create.</strong>
-            <small>People / culture / ideas</small>
+            <small>PEOPLE / CULTURE / IDEAS</small>
           </div>
           <div className="hero-visual-card hero-visual-card-main">
-            <span className="hero-visual-card-label">Start with a question</span>
+            <span className="hero-visual-card-label">START WITH A QUESTION</span>
             <strong>{heroQuestions[heroQuestion]}</strong>
-            <div className="hero-visual-card-foot"><span>Human insight</span><button type="button" aria-label="Show another creative question" onClick={() => setHeroQuestion((current) => (current + 1) % heroQuestions.length)}>↻</button></div>
+            <div className="hero-visual-card-foot"><span>HUMAN INSIGHT</span><button type="button" aria-label="Show another creative question" onClick={() => setHeroQuestion((current) => (current + 1) % heroQuestions.length)}>↻</button></div>
           </div>
+          <span className="hero-visual-spark hero-visual-spark-one">✳</span>
+          <span className="hero-visual-spark hero-visual-spark-two">•</span>
         </div>
         <div className="hero-bottom">
           <Link className="button" href="/work" data-testid="link-explore-work">Explore the work <ArrowDownRight size={17} aria-hidden="true" /></Link>
           <Link className="hero-secondary" href="/about" data-testid="link-home-about">A little about me <ArrowRight size={16} aria-hidden="true" /></Link>
           <span className="hero-meta">B.Sc. Psychology · Creative practice</span>
         </div>
+        <div className="hero-sticker" aria-label="Brand, people, ideas">BRAND<br />PEOPLE<br />IDEAS</div>
       </section>
 
       <section className="home-problem-lab" aria-labelledby="home-problem-title">
         <div className="home-problem-heading">
-          <div><span className="kicker">The way I think / 01</span><h2 id="home-problem-title">Every brief has a<br/><em>human problem.</em></h2></div>
+          <div><span className="kicker">THE WAY I THINK / 01</span><h2 id="home-problem-title">Every brief has a<br/><em>human problem.</em></h2></div>
           <p>Before asking “what should the ad look like?”, I want to know what needs to change for the person on the other side of it.</p>
         </div>
         <div className="perception-instrument">
           <div className="perception-panels" style={{'--gap-position': `${perceptionGap}%`, '--gap-intensity': `${perceptionGap}%`, '--gradient-start': `${perceptionGap}%`, '--gradient-end': `${100-perceptionGap}%`} as React.CSSProperties}>
-            <div className="perception-panel perception-brand"><span>01 / Brand intention</span><strong>“We’re premium.”</strong><small>Quality · trust · craft</small></div>
-            <div className="perception-seam" aria-hidden="true"><span>The gap</span></div>
-            <div className="perception-panel perception-audience"><span>02 / Audience takeaway</span><strong>“That means expensive.”</strong><small>Price · access · value</small></div>
+            <div className="perception-panel perception-brand"><span>01 / BRAND INTENTION</span><strong>“We’re premium.”</strong><small>QUALITY · TRUST · CRAFT</small></div>
+            <div className="perception-seam" aria-hidden="true"><span>THE GAP</span></div>
+            <div className="perception-panel perception-audience"><span>02 / AUDIENCE TAKEAWAY</span><strong>“That means expensive.”</strong><small>PRICE · ACCESS · VALUE</small></div>
           </div>
           <div className="perception-control">
-            <div className="perception-control-heading"><label htmlFor="perception-gap-range">Move the meaning</label><span>Drag to explore the gap <b aria-hidden="true">↔</b></span></div>
+            <div className="perception-control-heading"><label htmlFor="perception-gap-range">MOVE THE MEANING</label><span>DRAG TO EXPLORE THE GAP <b aria-hidden="true">↔</b></span></div>
             <input id="perception-gap-range" type="range" min="0" max="100" value={perceptionGap} onChange={(event)=>setPerceptionGap(Number(event.target.value))} style={{'--range-progress': `${perceptionGap}%`} as React.CSSProperties} />
-            <div className="perception-range-labels"><span>Aligned</span><span>Misunderstood</span></div>
+            <div className="perception-range-labels"><span>ALIGNED</span><span>MISUNDERSTOOD</span></div>
           </div>
           <article className="perception-reading" aria-live="polite">
             <span className="perception-reading-index">{gapReading.label}</span>
@@ -126,9 +129,9 @@ export function HomePage() {
 
       <div className="home-ticker" aria-label="Psychology, culture, storytelling, people and ideas">
         <div className="home-ticker-track" aria-hidden="true">
-          {Array.from({ length: 1 }).map((_, index) => (
+          {Array.from({ length: 2 }).map((_, index) => (
             <span className="home-ticker-set" key={index}>
-              <b>Psychology</b><i>·</i><b>Culture</b><i>·</i><b>Storytelling</b><i>·</i><b>People</b><i>·</i><b>Ideas</b>
+              <b>PSYCHOLOGY</b><i>✳</i><b>CULTURE</b><i>✳</i><b>STORYTELLING</b><i>✳</i><b>PEOPLE</b><i>✳</i><b>IDEAS</b><i>✳</i>
             </span>
           ))}
         </div>
