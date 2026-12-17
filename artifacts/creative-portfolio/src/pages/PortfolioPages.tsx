@@ -51,7 +51,7 @@ export function HomePage() {
     <>What makes an idea <em>stay?</em></>,
   ];
   const [heroQuestion, setHeroQuestion] = useState(0);
-  const [heroShuffle, setHeroShuffle] = useState(0);
+  const [heroShuffle, setHeroShuffle] = useState(false);
   const [perceptionGap, setPerceptionGap] = useState(54);
   const gapReading = perceptionGap < 30
     ? { label: 'Close alignment', title: 'The message is landing.', copy: 'The brand promise and the audience takeaway are relatively close. The opportunity now is to make the experience distinctive enough to be remembered.' }
@@ -79,18 +79,18 @@ export function HomePage() {
         <div className="eyebrow">Psychology-led thinking × creative execution</div>
         <h1><span className="hero-line hero-line-one">Find the <em>human</em></span><span className="hero-line hero-line-two">truth</span><span className="hero-line hero-line-three"><em>make it matter</em></span></h1>
         <p className="intro">I look for the human insight behind a brand’s challenge — then turn it into an idea people can notice, feel and remember. Research gives the idea its reason. Creativity gives it a form.</p>
-        <div className="hero-visual">
+        <div className={`hero-visual${heroShuffle ? " is-shuffled" : ""}`}>
           <div className="hero-visual-orbit hero-visual-orbit-one" />
           <div className="hero-visual-orbit hero-visual-orbit-two" />
-          <div key={`process-${heroShuffle}`} className="hero-visual-card hero-visual-card-back hero-card-shuffle-back">
+          <div className="hero-visual-card hero-visual-card-back">
             <span className="hero-visual-card-label">The process</span>
             <strong>Notice.<br />Connect.<br />Create.</strong>
             <small>People / culture / ideas</small>
           </div>
-          <div key={`question-${heroShuffle}`} className="hero-visual-card hero-visual-card-main hero-card-shuffle-main">
+          <div className="hero-visual-card hero-visual-card-main">
             <span className="hero-visual-card-label">Start with a question</span>
             <strong>{heroQuestions[heroQuestion]}</strong>
-            <div className="hero-visual-card-foot"><span>Human insight</span><button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => current + 1); }}>↻</button></div>
+            <div className="hero-visual-card-foot"><span>Human insight</span><button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button></div>
           </div>
         </div>
         <div className="hero-bottom">
