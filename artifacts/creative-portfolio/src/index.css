@@ -54,8 +54,9 @@
   --sidebar-accent: 42 100% 96%;
   --sidebar-accent-foreground: 250 29% 13%;
   --sidebar-ring: 69 88% 45%;
-  --app-font-sans: 'Space Grotesk', sans-serif;
-  --app-font-mono: 'DM Mono', monospace;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-display: 'Bricolage Grotesque', sans-serif;
+  --app-font-mono: 'IBM Plex Mono', monospace;
   --radius: 1.35rem;
   --ink: #19152B;
   --lime: #D7F45B;
@@ -106,7 +107,8 @@
 @layer base {
   * { @apply border-border; box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body { @apply antialiased; margin: 0; background: var(--cream); color: var(--ink); font-family: var(--app-font-sans); line-height: 1.5; }
+  body { @apply antialiased; margin: 0; background: var(--cream); color: var(--ink); font-family: var(--app-font-sans); line-height: 1.55; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--app-font-display); font-optical-sizing: auto; }
   button, input { font: inherit; }
   button, a { touch-action: manipulation; }
   ::selection { background: var(--lime); color: var(--ink); }
@@ -117,7 +119,7 @@
 .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { padding: 20px 0 16px; position: relative; z-index: 10; }
 .nav-row { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:44px; }
-.brand { color:var(--ink); text-decoration:none; font-size:1.04rem; font-weight:700; letter-spacing:-.03em; }
+.brand { color:var(--ink); text-decoration:none; font-family:var(--app-font-display); font-size:1.08rem; font-weight:700; letter-spacing:-.04em; }
 .brand-mark { color:var(--coral); padding-left:4px; }
 .nav-links { display:flex; align-items:center; gap:clamp(15px,2.3vw,30px); }
 .nav-link { text-decoration:none; font-size:.86rem; font-weight:600; color:var(--muted-ink); transition:color .18s ease; }
