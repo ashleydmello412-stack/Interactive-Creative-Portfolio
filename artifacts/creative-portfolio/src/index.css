@@ -4692,3 +4692,29 @@
 }
 @media(prefers-reduced-motion:reduce) { .perception-seam { transition:none; } }
 
+
+
+/* Hero cards shuffle when the question changes */
+.hero-card-shuffle-back {
+  animation: hero-card-shuffle-back .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.hero-card-shuffle-main {
+  animation: hero-card-shuffle-main .72s cubic-bezier(.2,.75,.25,1) .06s both;
+}
+@keyframes hero-card-shuffle-back {
+  0% { transform: translate(0,0) rotate(8deg); }
+  24% { transform: translate(-34px,-15px) rotate(-5deg); }
+  52% { transform: translate(24px,13px) rotate(13deg); }
+  76% { transform: translate(-8px,-5px) rotate(3deg); }
+  100% { transform: translate(0,0) rotate(8deg); }
+}
+@keyframes hero-card-shuffle-main {
+  0% { transform: translate(0,0) rotate(-7deg); }
+  24% { transform: translate(30px,15px) rotate(7deg); }
+  52% { transform: translate(-24px,-13px) rotate(-13deg); }
+  76% { transform: translate(8px,5px) rotate(-3deg); }
+  100% { transform: translate(0,0) rotate(-7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-shuffle-back, .hero-card-shuffle-main { animation: none; }
+}
