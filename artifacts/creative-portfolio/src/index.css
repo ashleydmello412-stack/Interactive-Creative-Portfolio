@@ -4694,27 +4694,31 @@
 
 
 
-/* Hero cards shuffle when the question changes */
-.hero-card-shuffle-back {
-  animation: hero-card-shuffle-back .72s cubic-bezier(.2,.75,.25,1) both;
+
+/* The hero cards exchange positions when the change control is clicked. */
+.hero-visual-card-back,
+.hero-visual-card-main {
+  transition: transform .68s cubic-bezier(.22,.75,.22,1);
+  will-change: transform;
 }
-.hero-card-shuffle-main {
-  animation: hero-card-shuffle-main .72s cubic-bezier(.2,.75,.25,1) .06s both;
+.hero-visual-card-back { z-index: 1; }
+.hero-visual-card-main { z-index: 2; }
+.hero-visual.is-shuffled .hero-visual-card-back {
+  z-index: 3;
+  transform: translate3d(-114px,-48px,0) rotate(-7deg);
 }
-@keyframes hero-card-shuffle-back {
-  0% { transform: translate(0,0) rotate(8deg); }
-  24% { transform: translate(-34px,-15px) rotate(-5deg); }
-  52% { transform: translate(24px,13px) rotate(13deg); }
-  76% { transform: translate(-8px,-5px) rotate(3deg); }
-  100% { transform: translate(0,0) rotate(8deg); }
+.hero-visual.is-shuffled .hero-visual-card-main {
+  z-index: 1;
+  transform: translate3d(114px,48px,0) rotate(8deg);
 }
-@keyframes hero-card-shuffle-main {
-  0% { transform: translate(0,0) rotate(-7deg); }
-  24% { transform: translate(30px,15px) rotate(7deg); }
-  52% { transform: translate(-24px,-13px) rotate(-13deg); }
-  76% { transform: translate(8px,5px) rotate(-3deg); }
-  100% { transform: translate(0,0) rotate(-7deg); }
+@media (max-width: 760px) {
+  .hero-visual.is-shuffled .hero-visual-card-back {
+    transform: translate3d(-75px,-28px,0) rotate(-7deg);
+  }
+  .hero-visual.is-shuffled .hero-visual-card-main {
+    transform: translate3d(75px,28px,0) rotate(8deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-card-shuffle-back, .hero-card-shuffle-main { animation: none; }
+  .hero-visual-card-back, .hero-visual-card-main { transition: none; }
 }
