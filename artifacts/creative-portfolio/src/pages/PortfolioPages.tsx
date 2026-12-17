@@ -51,9 +51,9 @@ export function HomePage() {
     <>What makes an idea <em>stay?</em></>,
   ];
   const heroAnswers = [
-    "A human truth people recognise — expressed in a way they did not expect.",
-    "A detail that interrupts the familiar and gives people a reason to pause.",
-    "A feeling, story or association that stays with someone after the moment has passed.",
+    "A familiar human truth, expressed in an unexpected way.",
+    "A surprising detail that makes someone pause and look closer.",
+    "A feeling or story that stays with someone afterwards.",
   ];
   const [heroQuestion, setHeroQuestion] = useState(0);
   const [heroShuffle, setHeroShuffle] = useState(false);
