@@ -50,6 +50,11 @@ export function HomePage() {
     <>What earns a <em>second look?</em></>,
     <>What makes an idea <em>stay?</em></>,
   ];
+  const heroAnswers = [
+    "A human truth people recognise — expressed in a way they did not expect.",
+    "A detail that interrupts the familiar and gives people a reason to pause.",
+    "A feeling, story or association that stays with someone after the moment has passed.",
+  ];
   const [heroQuestion, setHeroQuestion] = useState(0);
   const [heroShuffle, setHeroShuffle] = useState(false);
   const [perceptionGap, setPerceptionGap] = useState(54);
@@ -83,14 +88,14 @@ export function HomePage() {
           <div className="hero-visual-orbit hero-visual-orbit-one" />
           <div className="hero-visual-orbit hero-visual-orbit-two" />
           <div className={`hero-visual-card hero-visual-card-back${heroShuffle ? " is-front" : ""}`}>
-            <span className="hero-visual-card-label">A question to explore</span>
-            <strong>{heroQuestions[(heroQuestion + 1) % heroQuestions.length]}</strong>
-            <div className="hero-visual-card-foot"><span>Human insight</span>{heroShuffle && <button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button>}</div>
+            <span className="hero-visual-card-label">The answer</span>
+            <strong>{heroAnswers[heroQuestion]}</strong>
+            <div className="hero-visual-card-foot"><span>Human insight</span>{heroShuffle && <button type="button" aria-label="Show the next question and answer" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button>}</div>
           </div>
           <div className={`hero-visual-card hero-visual-card-main${!heroShuffle ? " is-front" : ""}`}>
-            <span className="hero-visual-card-label">Start with a question</span>
+            <span className="hero-visual-card-label">The question</span>
             <strong>{heroQuestions[heroQuestion]}</strong>
-            <div className="hero-visual-card-foot"><span>Human insight</span>{!heroShuffle && <button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button>}</div>
+            <div className="hero-visual-card-foot"><span>Human insight</span>{!heroShuffle && <button type="button" aria-label="Reveal the answer" onClick={() => setHeroShuffle(true)}>↻</button>}</div>
           </div>
         </div>
         <div className="hero-bottom">
