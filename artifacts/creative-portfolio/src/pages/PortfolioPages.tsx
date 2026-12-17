@@ -82,15 +82,15 @@ export function HomePage() {
         <div className={`hero-visual${heroShuffle ? " is-shuffled" : ""}`}>
           <div className="hero-visual-orbit hero-visual-orbit-one" />
           <div className="hero-visual-orbit hero-visual-orbit-two" />
-          <div className="hero-visual-card hero-visual-card-back">
-            <span className="hero-visual-card-label">The process</span>
-            <strong>Notice.<br />Connect.<br />Create.</strong>
-            <small>People / culture / ideas</small>
+          <div className={`hero-visual-card hero-visual-card-back${heroShuffle ? " is-front" : ""}`}>
+            <span className="hero-visual-card-label">A question to explore</span>
+            <strong>{heroQuestions[(heroQuestion + 1) % heroQuestions.length]}</strong>
+            <div className="hero-visual-card-foot"><span>Human insight</span>{heroShuffle && <button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button>}</div>
           </div>
-          <div className="hero-visual-card hero-visual-card-main">
+          <div className={`hero-visual-card hero-visual-card-main${!heroShuffle ? " is-front" : ""}`}>
             <span className="hero-visual-card-label">Start with a question</span>
             <strong>{heroQuestions[heroQuestion]}</strong>
-            <div className="hero-visual-card-foot"><span>Human insight</span><button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button></div>
+            <div className="hero-visual-card-foot"><span>Human insight</span>{!heroShuffle && <button type="button" aria-label="Show another creative question" onClick={() => { setHeroQuestion((current) => (current + 1) % heroQuestions.length); setHeroShuffle((current) => !current); }}>↻</button>}</div>
           </div>
         </div>
         <div className="hero-bottom">
