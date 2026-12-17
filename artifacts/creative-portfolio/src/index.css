@@ -1452,9 +1452,11 @@
   color: var(--muted-ink);
 }
 .hero-visual-card-back strong {
-  font-size: 2rem;
-  line-height: 1.02;
-  letter-spacing: -.08em;
+  font-size: clamp(.92rem, 1.15vw, 1.08rem);
+  line-height: 1.34;
+  letter-spacing: -.025em;
+  font-weight: 600;
+  overflow-wrap: break-word;
 }
 .hero-visual-card-back small {
   font-family: var(--app-font-mono);
